@@ -58,6 +58,12 @@ public class ScamCheckService {
             score += 10;
             flags.add("Jaldi karne ka pressure hai — scammer sochne ka time nahi deta.");
         }
+        // Rule 7: original documents / blank cheque / bond demand (+15)
+        if (containsAny(text, "original documents", "blank cheque", "blank check",
+                 "sign bond", "bond sign", "documents submit karo")) {
+            score += 15;
+            flags.add("Original documents ya blank cheque maanga gaya hai — ye kabhi mat do.");
+        }
 
         score = Math.min(score, 100);
         String verdict = score >= 60 ? "Likely Scam" : score >= 30 ? "Doubtful" : "Safe";
